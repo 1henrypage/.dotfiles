@@ -109,10 +109,10 @@ alias ports='netstat -tulanp' # Show open ports
 
 # App Specific
 if command_exists code ; then; alias vsc='code .'; fi # Launch VS Code in current dir
-alias c='claude --permission-mode auto --model opusplan --effort xhigh' # Claude Code, auto perms
+alias c='claude --permission-mode auto --model opusplan --effort high' # Claude Code, auto perms
 alias x='codex --model gpt-5.6-sol --approve-for-me -c model_reasoning_effort="xhigh"' # Codex, auto perms
 # isaac: same agent flags as c/x, different launcher. Keep the flag sets in sync.
-alias isc='isaac claude --permission-mode auto --model opusplan --effort xhigh' # Claude Code via isaac, auto perms
+alias isc='isaac claude --permission-mode auto --model opusplan --effort high' # Claude Code via isaac, auto perms
 alias isx='isaac codex --model gpt-5.6-sol --approve-for-me -c model_reasoning_effort="xhigh"' # Codex via isaac, auto perms
 
 # Alias for install script
