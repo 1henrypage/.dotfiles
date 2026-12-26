@@ -22,7 +22,6 @@ brew 'unzip'        # Unzip
 brew 'watch'        # Run commands periorically
 brew 'zoxide'       # Auto-learning navigation (better cd)
 brew 'starship'     # Prompt
-brew 'beads'        # Agentic issue tracker
 brew 'sesh'         # Smart tmux session manager (zoxide-backed)
 brew 'lazygit'      # Terminal UI for git (tmux popup)
 brew 'tree-sitter-cli' # Builds Neovim's tree-sitter parsers (required by nvim-treesitter main)
