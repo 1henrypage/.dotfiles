@@ -18,7 +18,6 @@ brew 'ripgrep'      # Searching within files (better grep)
 brew 'fd'           # Fast find (better find), used by sesh picker
 brew 'tree'         # Directory listings as tree structure
 brew 'trash-cli'    # Record and restore removed files
-brew 'unzip'        # Unzip
 brew 'watch'        # Run commands periorically
 brew 'zoxide'       # Auto-learning navigation (better cd)
 brew 'starship'     # Prompt
@@ -34,9 +33,6 @@ cask 'sublime-text'       # Text editor, will migrate off this soon
 cask 'nikitabobko/tap/aerospace' # Tiling window manager (not in cask core)
 
 # Development Langs, Compilers, Package Managers and SDKs
-brew 'jenv'
-brew 'openjdk@17'
-brew 'openjdk@21'
 brew 'rustup'
 brew 'uv'
 brew 'node'

@@ -88,7 +88,7 @@ A clean machine comes up like this:
      `scripts/macos/` runner, same `common/`+`personal` split (also fail-safe on
      `= "personal"` now), globbing `tool-*.sh` (`tool-neovim.sh` - installs bob, then `bob sync`s the Neovim version
      pinned in `config/nvim/nvim.version` - and
-     `tool-java.sh`, both in `common/`; `personal/` currently holds no `tool-*.sh` scripts, so this
+     `tool-rust.sh`, both in `common/`; `personal/` currently holds no `tool-*.sh` scripts, so this
      split is latent there); then `/bin/zsh -i -c "antigen update && antigen-apply"` near the very
      end of the script, under **Apply Preferences**.
    - Tracks every step's failure via `record_failure` rather than `set -e` — too many steps are
@@ -440,7 +440,7 @@ These configs are entangled; changing one in isolation breaks another.
   an `-d` existence guard that no-ops on any machine without Homebrew, e.g. Arch) — before the
   `exec tmux` a few lines later, so the server inherits the corrected order. Downstream:
   `run-shell`/popup bindings
-  (sesh, lazygit, `bind L`, `fd`) also see jenv/rustup/bob/`~/.local/bin`, same as before.
+  (sesh, lazygit, `bind L`, `fd`) also see rustup/bob/`~/.local/bin`, same as before.
 
 ---
 
@@ -463,7 +463,7 @@ Load order (interactive): `.zshenv` (always) → `.zshrc` sources `aliases/*.zsh
   place; `Ctrl-Space` inserts a literal space.
 - **History lives in the cache dir**: `HISTFILE="${XDG_CACHE_HOME}/zsh/history"`
   (`lib/history.zsh:4`), with `share_history`/`inc_append_history` on.
-- **Trailing `eval`s are unguarded**: `.zshrc:25-27` runs `zoxide`, `starship`, and `jenv` init
+- **Trailing `eval`s are unguarded**: `.zshrc` runs `zoxide` and `starship` init
   with no `command -v` guard — a missing binary errors on shell start.
 
 ---
@@ -654,12 +654,12 @@ it (`:92`) before doing anything else. Three consumers read it:
   corporate box shouldn't get silently upgraded by this script) and the second `brew bundle
   install --file=` call against `Brewfile.personal` (personal only) directly on the same check.
 
-**The package split.** `scripts/installs/Brewfile` (base, 31 brews + 6 casks) installs on both
-profiles; `scripts/installs/Brewfile.personal` (5 brews + 17 casks) only on personal. Both carry
+**The package split.** `scripts/installs/Brewfile` (base, 22 brews + 6 casks) installs on both
+profiles; `scripts/installs/Brewfile.personal` (3 brews + 16 casks) only on personal. Both carry
 their own `cask_args appdir: '~/Applications', require_sha: true` header since each is passed to
 `brew bundle install --file=` independently — there's no shared "global" Brewfile context anymore.
 Three casks (`intellij-idea`, `pycharm`, `aldente`) and one brew (`tlrc`) are
-deleted outright, on both profiles, as unused. Personal-only: `transmission` (torrent), `tailscale`
+deleted outright, on both profiles, as unused. Personal-only: `transmission` (torrent), `tailscale-app`
 + `protonvpn` (VPN — would conflict with a corporate VPN anyway), `signal`/`whatsapp`/`telegram`/
 `discord`/`spotify`/`iina` (social/media), `zotero` + `macfuse` + the rclone LaunchAgent (personal
 cloud mount; macfuse is a kernel extension), `nmap`/`wireshark` (packet capture), `docker-desktop`
@@ -751,14 +751,6 @@ idempotent and cheap, so the redundant re-applies are harmless.
 the agent may not be loaded yet) then `launchctl bootstrap gui/$(id -u)` over every plist linked
 into `~/Library/LaunchAgents/`, for both the `common` and (personal-only) `personal` sets, fixing
 the bug in the old §6.
-
-**`tool-java.sh` fixes the missing `jenv add`.** `jenv` is a JDK version *switcher*, not an
-installer or discoverer — the `openjdk@17`/`openjdk@21` Homebrew formulae install the JDKs
-keg-only (never symlinked into `/Library/Java/JavaVirtualMachines/`), so without registering each
-one by hand, `jenv versions` shows only `system` forever. `scripts/installs/tools/common/tool-java.sh`
-globs `$(brew --prefix)/opt/openjdk@*/libexec/openjdk.jdk/Contents/Home`, runs `jenv add` on each
-(idempotent — a no-op if already registered), and sets `jenv global 21`. Lands in `common/` since
-Databricks is a JVM shop and both profiles need working Java out of the box.
 
 **The always-green banner is fixed.** `install.sh` has no `set -e` (many steps are legitimately
 best-effort), so instead every step that can fail now calls `record_failure "<step name>"` into a
