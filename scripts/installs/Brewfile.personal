@@ -31,7 +31,6 @@ cask 'telegram'       # Telegram
 # OpenWhispr (voice-to-text) has no cask; installed out-of-band via scripts/macos/personal/macos-openwhispr.sh
 
 # Mac OS Mods and Imrovments
-cask 'stats'          # System resource usage in menubar
 
 #############################################################
 # AI coding agent CLIs                                      #
