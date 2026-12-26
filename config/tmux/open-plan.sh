@@ -3,13 +3,13 @@ set -euo pipefail
 
 pane_id="${1:-}"
 cwd="${2:-$HOME}"
-plans_dirs=("$HOME/.claude/plans" "$HOME/.omnigent/plans")
+plans_dirs=("$HOME/.claude/plans")
 
 # 1) Read the plan path straight from the pane's visible TUI footer.
 plan=""
 if [ -n "$pane_id" ]; then
   plan="$(tmux capture-pane -p -t "$pane_id" 2>/dev/null \
-    | grep -oE '[~/A-Za-z0-9._-]*\.(claude|omnigent)/plans/[^[:space:]]+\.md' \
+    | grep -oE '[~/A-Za-z0-9._-]*\.claude/plans/[^[:space:]]+\.md' \
     | tail -n 1 || true)"
 fi
 
@@ -20,7 +20,7 @@ esac
 
 # 2) Fallback: newest plan file (slug filenames have no spaces/newlines, so ls is safe).
 if [ -z "$plan" ] || [ ! -f "$plan" ]; then
-  plan="$(ls -t "${plans_dirs[0]}"/*.md "${plans_dirs[1]}"/*.md 2>/dev/null | head -n 1 || true)"
+  plan="$(ls -t "${plans_dirs[0]}"/*.md 2>/dev/null | head -n 1 || true)"
 fi
 
 # 3) Nothing found -> tell the user in the status line, don't spawn an empty nvim.

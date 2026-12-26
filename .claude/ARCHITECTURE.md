@@ -641,7 +641,7 @@ it (`:92`) before doing anything else. Three consumers read it:
   formula or cask from a non-official tap until it is explicitly trusted (`Error: Refusing to load
   formula … from untrusted tap`), which hard-fails `brew bundle` on every fully-qualified
   `owner/tap/pkg` entry. `install.sh` therefore runs `brew trust --tap` over the taps its Brewfiles
-  reference — `felixkratz/formulae` + `nikitabobko/tap` (base), plus `omnigent-ai/tap` +
+  reference — `felixkratz/formulae` + `nikitabobko/tap` (base), plus
   `anomalyco/tap` on personal — before either `brew bundle install` call. **Adding a new
   `owner/tap/pkg` line to a Brewfile means adding its tap to that list**, or a fresh-machine
   install breaks on it. The step is guarded by `brew commands | grep -qx trust` because the
@@ -665,7 +665,7 @@ deleted outright, on both profiles, as unused. Personal-only: `transmission` (to
 cloud mount; macfuse is a kernel extension), `nmap`/`wireshark` (packet capture), `docker-desktop`
 + `container` (the work Mac gets no local container runtime at all), `stats`, `postman` (syncs
 collections to Postman's cloud by default), `claude` desktop app, the AI coding agent CLIs
-(`claude-code` + `omnigent` + `opencode`; corporate uses Databricks' own provisioned Claude
+(`claude-code` + `opencode`; corporate uses Databricks' own provisioned Claude
 Code), and the `macos-openwhispr.sh` / `macos-power.sh` scripts (below).
 
 **Corporate bootstrap is HTTPS, not SSH.** There's no personal SSH key on a fresh corporate laptop.

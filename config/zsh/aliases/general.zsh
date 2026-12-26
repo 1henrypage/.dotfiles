@@ -111,10 +111,7 @@ alias ports='netstat -tulanp' # Show open ports
 if command_exists code ; then; alias vsc='code .'; fi # Launch VS Code in current dir
 alias c='claude --permission-mode auto --model opusplan --effort xhigh' # Claude Code, auto perms
 alias x='codex --model gpt-5.6-sol --approve-for-me -c model_reasoning_effort="xhigh"' # Codex, auto perms
-alias ogc='omnigent claude --permission-mode auto --model opusplan --effort xhigh' # Claude Code via Omnigent terminal, auto perms
-alias ogx='omnigent codex --model gpt-5.6-sol --approve-for-me -c model_reasoning_effort="xhigh"' # Codex via Omnigent terminal, auto perms
-alias ogo='omnigent opencode --model moonshotai/kimi-k3 --auto' # OpenCode via Omnigent terminal, skip perms
-# isaac: same agent flags as ogc/ogx, different launcher. Keep the flag sets in sync.
+# isaac: same agent flags as c/x, different launcher. Keep the flag sets in sync.
 alias isc='isaac claude --permission-mode auto --model opusplan --effort xhigh' # Claude Code via isaac, auto perms
 alias isx='isaac codex --model gpt-5.6-sol --approve-for-me -c model_reasoning_effort="xhigh"' # Codex via isaac, auto perms
 

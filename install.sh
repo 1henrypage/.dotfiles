@@ -376,7 +376,7 @@ if [ "$SYSTEM_TYPE" = "Darwin" ]; then
             echo "Trusting third-party Homebrew taps..."
             trust_taps="felixkratz/formulae nikitabobko/tap"
             if [ "$DOTFILES_PROFILE" = "personal" ]; then
-                trust_taps="$trust_taps omnigent-ai/tap anomalyco/tap"
+                trust_taps="$trust_taps anomalyco/tap"
             fi
             for tap in $trust_taps; do
                 if ! brew trust --tap "$tap"; then
